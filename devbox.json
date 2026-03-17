@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.0/.schema/devbox.schema.json",
+  "packages": [
+    "python@3.14",
+    "uv@latest",
+    "ffmpeg@latest",
+    "ruff@latest",
+    "ty@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "uv sync",
+      "echo 'poligloto dev environment ready. Run: poligloto --help'"
+    ],
+    "scripts": {
+      "run":       "uv run poligloto",
+      "test":      "uv run pytest tests/ -v",
+      "lint":      "ruff check . && ruff format --check .",
+      "format":    "ruff format . && ruff check --fix .",
+      "typecheck": "ty check src/poligloto"
+    }
+  }
+}

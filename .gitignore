@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.devbox/
+.ruff_cache/
+*.srt
+*.mp3
+*.mp4
+*.webm
+*.m4a
+.env
+.pytest_cache/
