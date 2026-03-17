@@ -1,7 +1,27 @@
+import subprocess
 import tempfile
 from pathlib import Path
 
 import yt_dlp
+
+
+def extract_audio(video_path: Path) -> Path:
+    tmpdir = Path(tempfile.mkdtemp(prefix="poligloto_"))
+    audio_path = tmpdir / f"{video_path.stem}.mp3"
+    cmd = [
+        "ffmpeg",
+        "-i",
+        str(video_path),
+        "-vn",
+        "-acodec",
+        "mp3",
+        "-q:a",
+        "2",
+        str(audio_path),
+        "-y",
+    ]
+    subprocess.run(cmd, capture_output=True, check=True)
+    return audio_path
 
 
 def download_audio(url: str) -> Path:

@@ -9,13 +9,13 @@ description = "Download a YouTube video and generate translated SRT subtitles us
 requires-python = ">=3.14"
 dependencies = [
     "typer",
-    "yt-dlp>=2025.1.15",
-    "openai-whisper>=20240930",
+    "yt-dlp",
+    "openai-whisper",
     "torch>=2.3",
     "tqdm>=4.66",
-    "deepl>=1.18",
-    "easyocr>=1.7",
-    "python-bidi<0.5",
+    "deepl",
+    "pytesseract",
+    "pillow",
 ]
 
 [project.scripts]
@@ -26,9 +26,9 @@ packages = ["src/poligloto"]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0",
-    "ruff>=0.9",
-    "ty>=0.0.1a1",
+    "pytest",
+    "ruff",
+    "ty",
 ]
 
 [tool.ruff]
@@ -41,6 +41,7 @@ ignore = [
     "D", # docstrings - not required in this project
     "PLR0913", # too-many-arguments
     "FBT002", # boolean-default-value-positional-argument - we need it
+    "S603", # subprocess-without-shell-equals-true - commands are always list form with internal paths, not user input
 ]
 
 [tool.ruff.lint.flake8-tidy-imports]

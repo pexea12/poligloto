@@ -258,6 +258,54 @@
         }
       }
     },
+    "tesseract@latest": {
+      "last_modified": "2026-02-23T15:40:43Z",
+      "resolved": "github:NixOS/nixpkgs/80d901ec0377e19ac3f7bb8c035201e2e098cc97#tesseract",
+      "source": "devbox-search",
+      "version": "5.5.2",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/pzk03xrq2p8ckw60sgpjz81idcbjh9z2-tesseract-5.5.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/pzk03xrq2p8ckw60sgpjz81idcbjh9z2-tesseract-5.5.2"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/6sracki39bkarfp1aqjmxjhrn7v59rrp-tesseract-5.5.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/6sracki39bkarfp1aqjmxjhrn7v59rrp-tesseract-5.5.2"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/yxd9df4g7qfxh0npsf7k23nn2a4fky65-tesseract-5.5.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/yxd9df4g7qfxh0npsf7k23nn2a4fky65-tesseract-5.5.2"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/wzps323qssiwhq1dd1vwjm6p27psi3jk-tesseract-5.5.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/wzps323qssiwhq1dd1vwjm6p27psi3jk-tesseract-5.5.2"
+        }
+      }
+    },
     "ty@latest": {
       "last_modified": "2026-03-06T04:25:18Z",
       "resolved": "github:NixOS/nixpkgs/e38213b91d3786389a446dfce4ff5a8aaf6012f2#ty",

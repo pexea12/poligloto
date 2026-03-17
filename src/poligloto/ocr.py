@@ -3,29 +3,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-import bidi
-
-# python-bidi<0.5 exposes get_display at bidi.algorithm; easyocr expects bidi.get_display
-if not hasattr(bidi, "get_display"):
-    from bidi.algorithm import get_display as _get_display
-
-    bidi.get_display = _get_display  # type: ignore[attr-defined]
-
-import easyocr
+import pytesseract
+from PIL import Image
 
 from poligloto.transcriber import Segment
-
-_OCR_CONFIDENCE_THRESHOLD = 0.3
-
-# Lazy singleton — loaded once on first use
-_reader: easyocr.Reader | None = None
-
-
-def _get_reader() -> easyocr.Reader:
-    global _reader  # noqa: PLW0603
-    if _reader is None:
-        _reader = easyocr.Reader(["en"], verbose=False)
-    return _reader
 
 
 def detect_silent_segments(
@@ -42,7 +23,7 @@ def detect_silent_segments(
         "null",
         "-",
     ]
-    result = subprocess.run(cmd, capture_output=True, text=True, check=False)  # noqa: S603
+    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
     output = result.stderr  # ffmpeg writes filter output to stderr
 
     starts = [float(m) for m in re.findall(r"silence_start: ([\d.]+)", output)]
@@ -62,18 +43,17 @@ def extract_frame(video_path: Path, timestamp: float) -> Path:
         str(video_path),
         "-frames:v",
         "1",
+        "-update",
+        "1",
         str(frame_path),
         "-y",
     ]
-    subprocess.run(cmd, capture_output=True, check=True)  # noqa: S603
+    subprocess.run(cmd, capture_output=True, check=True)
     return frame_path
 
 
 def ocr_frame(frame_path: Path) -> str:
-    reader = _get_reader()
-    detections = reader.readtext(str(frame_path))
-    texts = [text for _, text, confidence in detections if confidence > _OCR_CONFIDENCE_THRESHOLD]
-    return " ".join(texts).strip()
+    return pytesseract.image_to_string(Image.open(frame_path)).strip()
 
 
 def extract_title_segments(

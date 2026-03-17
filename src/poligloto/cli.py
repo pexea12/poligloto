@@ -4,18 +4,18 @@ from typing import Annotated
 
 import typer
 
-from poligloto.downloader import download_audio, download_video
+from poligloto.downloader import download_audio, download_video, extract_audio
 from poligloto.ocr import extract_title_segments
 from poligloto.srt import segments_to_srt
 from poligloto.transcriber import Segment, transcribe
 from poligloto.translator import translate
 
-app = typer.Typer(help="Generate translated SRT subtitles from a YouTube video.")
+app = typer.Typer(help="Generate translated SRT subtitles from a YouTube video or local file.")
 
 
 @app.command()
 def main(
-    url: Annotated[str, typer.Argument(help="YouTube URL of the video")],
+    source: Annotated[str, typer.Argument(help="YouTube URL or path to a local video file")],
     language: Annotated[str, typer.Argument(help="Target language, e.g. 'English', 'Spanish'")],
     output: Annotated[
         Path,
@@ -46,13 +46,18 @@ def main(
         )
         raise typer.Exit(code=1)
 
-    typer.echo(f"Downloading audio from: {url}")
-    audio_path = download_audio(url)
-
-    video_path: Path | None = None
-    if ocr:
-        typer.echo("Downloading video for OCR...")
-        video_path = download_video(url)
+    source_path = Path(source)
+    if source_path.exists():
+        typer.echo(f"Extracting audio from: {source}")
+        audio_path = extract_audio(source_path)
+        video_path: Path | None = source_path if ocr else None
+    else:
+        typer.echo(f"Downloading audio from: {source}")
+        audio_path = download_audio(source)
+        video_path = None
+        if ocr:
+            typer.echo("Downloading video for OCR...")
+            video_path = download_video(source)
 
     typer.echo(f"Transcribing using Whisper model '{model}'...")
     segments: list[Segment] = transcribe(audio_path, model_name=model)
@@ -79,5 +84,5 @@ def main(
 
     if not keep_audio:
         audio_path.unlink(missing_ok=True)
-    if video_path is not None and not keep_audio:
+    if video_path is not None and not keep_audio and video_path != source_path:
         video_path.unlink(missing_ok=True)

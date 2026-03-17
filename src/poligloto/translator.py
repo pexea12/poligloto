@@ -1,3 +1,5 @@
+from typing import cast
+
 import deepl
 
 # Maps human-readable language names to DeepL target language codes
@@ -29,5 +31,5 @@ def translate(texts: list[str], target_language: str, api_key: str) -> list[str]
     target_code = _resolve_language(target_language)
     translator = deepl.Translator(api_key)
     raw = translator.translate_text(texts, target_lang=target_code)
-    results: list[deepl.TextResult] = raw if isinstance(raw, list) else [raw]  # type: ignore[assignment]
+    results = cast("list[deepl.TextResult]", raw if isinstance(raw, list) else [raw])
     return [r.text for r in results]

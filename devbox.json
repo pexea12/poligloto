@@ -4,6 +4,7 @@
     "python@3.14",
     "uv@latest",
     "ffmpeg@latest",
+    "tesseract@latest",
     "ruff@latest",
     "ty@latest"
   ],
